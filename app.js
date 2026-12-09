@@ -119,7 +119,7 @@
       if(button.dataset.value)enter(button.dataset.value);
     });
     document.addEventListener("keydown",e=>{
-      if(!document.getElementById("page-home").classList.contains("active"))return;
+      if(!document.getElementById("page-calculator").classList.contains("active"))return;
       if(/^[0-9()+*/.%]$/.test(e.key))enter(e.key);
       else if(e.key==="-"||e.key==="+")enter(e.key);
       else if(e.key==="Backspace"){expression=expression.slice(0,-1);render();}
