@@ -11,30 +11,15 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="calculator-gate" id="calculatorGate">
-    <section class="gate-calculator" aria-label="Calculator">
-      <div class="gate-top"><span class="gate-brand-dot"></span><span>Calculator</span><span class="gate-mode">STANDARD</span></div>
-      <div class="gate-display"><div id="gateExpression" class="gate-expression" aria-live="polite"> </div><output id="gateResult" class="gate-result" aria-live="polite">0</output></div>
-      <div class="gate-keys" id="gateKeys">
-        <button data-action="clear" class="gate-function">AC</button><button data-action="delete" class="gate-function">⌫</button><button data-value="%" class="gate-function">%</button><button data-value="/" class="gate-operator">÷</button>
-        <button data-value="7">7</button><button data-value="8">8</button><button data-value="9">9</button><button data-value="*" class="gate-operator">×</button>
-        <button data-value="4">4</button><button data-value="5">5</button><button data-value="6">6</button><button data-value="-" class="gate-operator">−</button>
-        <button data-value="1">1</button><button data-value="2">2</button><button data-value="3">3</button><button data-value="+" class="gate-operator">+</button>
-        <button data-value="(" class="gate-function">(</button><button data-value="0">0</button><button data-value="." class="gate-function">.</button><button data-action="equals" class="gate-equals">=</button>
-      </div>
-      <div class="gate-footer"><span> </span><span> </span></div>
-    </section>
-  </main>
 
 
-
-
-  <div class="app-shell" id="classroomApp" hidden>
+  <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#" data-page="home"><span class="brand-mark">C</span><span>Classroom<span class="brand-dot">.</span></span></a>
       <div class="side-label">WORKSPACE</div>
       <nav class="nav-list" aria-label="Main navigation">
         <button class="nav-item active" data-page="home"><span>⌂</span> Home</button>
+        <button class="nav-item" data-page="calculator"><span>＋</span> Calculator</button>
         <button class="nav-item" data-page="schedule"><span>▦</span> Schedule</button>
         <button class="nav-item" data-page="chat"><span>◌</span> Chat <i class="nav-pill">NEW</i></button>
         <button class="nav-item" data-page="games"><span>▣</span> Games</button>
@@ -64,9 +49,27 @@
         <section class="page active" id="page-home">
           <div class="page-heading"><div class="eyebrow">YOUR WORKSPACE</div><h1>Welcome to Classroom<span class="accent">.</span></h1><p class="muted">Your school-day hub. Choose a tool from the navigation to get started.</p></div>
           <div class="home-tools-grid">
+            <button class="home-tool-card" data-go="calculator"><span class="home-tool-icon">＋</span><span><b>Calculator</b><small>Quick calculations and secret-code entry</small></span><span class="home-tool-arrow">↗</span></button>
             <button class="home-tool-card" data-go="schedule"><span class="home-tool-icon">▦</span><span><b>Schedule</b><small>Manage your class periods</small></span><span class="home-tool-arrow">↗</span></button>
             <button class="home-tool-card" data-go="games"><span class="home-tool-icon">▣</span><span><b>Mini games</b><small>Take a quick break</small></span><span class="home-tool-arrow">↗</span></button>
             <button class="home-tool-card" data-go="pets"><span class="home-tool-icon">♧</span><span><b>Pet Kingdom</b><small>Adopt and train a companion</small></span><span class="home-tool-arrow">↗</span></button>
+          </div>
+        </section>
+
+        <section class="page" id="page-calculator">
+          <div class="page-heading"><div class="eyebrow">CLASSROOM TOOL</div><h1>Calculator<span class="accent">.</span></h1><p class="muted">A clean calculator for quick answers. You can use the keypad or your keyboard.</p></div>
+          <div class="calculator-layout">
+            <article class="panel calculator-panel">
+              <div class="calculator-display"><div id="calcExpression" class="calc-expression" aria-live="polite">Ready</div><output id="calcResult" class="calc-result" aria-live="polite">0</output></div>
+              <div class="calculator-keys" id="calculatorKeys">
+                <button class="calc-key calc-muted" data-calc="clear">AC</button><button class="calc-key calc-muted" data-calc="delete">⌫</button><button class="calc-key calc-muted" data-value="%">%</button><button class="calc-key calc-op" data-value="/">÷</button>
+                <button class="calc-key" data-value="7">7</button><button class="calc-key" data-value="8">8</button><button class="calc-key" data-value="9">9</button><button class="calc-key calc-op" data-value="*">×</button>
+                <button class="calc-key" data-value="4">4</button><button class="calc-key" data-value="5">5</button><button class="calc-key" data-value="6">6</button><button class="calc-key calc-op" data-value="-">−</button>
+                <button class="calc-key" data-value="1">1</button><button class="calc-key" data-value="2">2</button><button class="calc-key" data-value="3">3</button><button class="calc-key calc-op" data-value="+">+</button>
+                <button class="calc-key calc-muted" data-value="(">(</button><button class="calc-key" data-value="0">0</button><button class="calc-key calc-muted" data-value=".">.</button><button class="calc-key calc-equals" data-calc="equals">=</button>
+              </div>
+            </article>
+            <article class="panel code-panel"><div class="eyebrow">EXTRA ACCESS</div><h2>Enter a secret code</h2><p class="muted small">Enter the code to reveal the hidden message.</p><form id="secretCodeForm" class="secret-form"><input id="secretCodeInput" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="Enter code" aria-label="Secret code"><button class="primary-btn" type="submit">Unlock</button></form><div id="secretCodeMessage" class="secret-message" role="status">A code is required to unlock this section.</div><div id="secretUnlocked" class="secret-unlocked" hidden><span class="unlock-icon">✦</span><b>Access granted</b><p>You've unlocked the secret area.</p></div></article>
           </div>
         </section>
 
