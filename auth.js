@@ -24,10 +24,14 @@
   });
 
   function request(action, data={}) {
-    return new Promise((resolve, reject) => {
-      if (!endpoint || !frameReady) {
+    return new Promise(async (resolve, reject) => {
+      if (!endpoint) {
         reject(new Error("Account service is not connected yet. Finish the Apps Script setup first."));
         return;
+      }
+      if (!frameReady) {
+        await new Promise(done => frame.addEventListener("load", done, {once:true}));
+        frameReady = true;
       }
       const id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
       const timer = setTimeout(() => { pending.delete(id); reject(new Error("The account service did not respond. Please try again.")); }, 25000);
