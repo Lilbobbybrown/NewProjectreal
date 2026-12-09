@@ -8,21 +8,71 @@
   let schedule=read("classroom-schedule",[{name:"Advisory",start:"08:00",end:"08:30"},{name:"Period 1",start:"08:35",end:"09:25"},{name:"Period 2",start:"09:30",end:"10:20"},{name:"Period 3",start:"10:25",end:"11:15"},{name:"Lunch",start:"11:20",end:"11:50"},{name:"Period 4",start:"11:55",end:"12:45"}]);
   let pet=read("classroom-pet",null), links=read("classroom-links",[]), messages=read("classroom-messages",[]);
   const pad=n=>String(n).padStart(2,"0"), minutes=t=>{const [h,m]=t.split(":").map(Number);return h*60+m;}, timeLabel=t=>{const [h,m]=t.split(":").map(Number);return new Date(2000,0,1,h,m).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});};
-  function go(page){$$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));$$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#pageName").textContent=page==="pets"?"Pet Kingdom":page[0].toUpperCase()+page.slice(1);$("#sidebar").classList.remove("open");window.scrollTo(0,0);}
-  $$("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
-  $$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
-  $("#menuToggle").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
-  document.addEventListener("click",e=>{if(innerWidth<=760 && $("#sidebar").classList.contains("open") && !$("#sidebar").contains(e.target) && !$("#menuToggle").contains(e.target))$("#sidebar").classList.remove("open");});
+  function closeNavigation(){
+    $("#sidebar").classList.remove("open");
+    document.body.classList.remove("nav-open");
+    $("#menuToggle").setAttribute("aria-expanded","false");
+  }
+  function go(page){
+    const target=$("#page-"+page);
+    if(!target)return;
+    $(".page").forEach(p=>p.classList.toggle("active",p===target));
+    $(".nav-item").forEach(b=>{
+      const active=b.dataset.page===page;
+      b.classList.toggle("active",active);
+      if(active)b.setAttribute("aria-current","page");
+      else b.removeAttribute("aria-current");
+    });
+    $("#pageName").textContent=page==="pets"?"Pet Kingdom":page[0].toUpperCase()+page.slice(1);
+    closeNavigation();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  $("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+  $("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+  $("#menuToggle").addEventListener("click",()=>{
+    const open=!$("#sidebar").classList.contains("open");
+    $("#sidebar").classList.toggle("open",open);
+    document.body.classList.toggle("nav-open",open);
+    $("#menuToggle").setAttribute("aria-expanded",String(open));
+  });
+  document.addEventListener("click",e=>{
+    if(innerWidth<=820 && $("#sidebar").classList.contains("open") &&
+      !$("#sidebar").contains(e.target) && !$("#menuToggle").contains(e.target))closeNavigation();
+  });
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNavigation();});
   function renderStats(){ $("#xpValue").textContent=xp+" XP";$("#coinValue").textContent=coins;$("#shopCoins").textContent=coins;$("#taskValue").textContent=tasks.filter(Boolean).length+" / 3"; }
   function addXP(n){xp+=n;save("classroom-xp",xp);renderStats();}
   function renderTasks(){ $$("[data-task]").forEach(c=>{c.checked=!!tasks[+c.dataset.task];c.closest(".task").classList.toggle("done",c.checked);c.onchange=()=>{const i=+c.dataset.task;if(c.checked&&!tasks[i])addXP(10);tasks[i]=c.checked;save("classroom-tasks",tasks);renderStats();};});renderStats(); }
-  function renderSchedule(){const now=new Date(),nowMin=now.getHours()*60+now.getMinutes();$("#homeSchedule").innerHTML=schedule.length?schedule.map(s=>{const active=nowMin>=minutes(s.start)&&nowMin<minutes(s.end);return '<div class="schedule-row"><span class="schedule-time">'+timeLabel(s.start)+' – '+timeLabel(s.end)+'</span><i class="schedule-color"></i><div><b>'+escapeHTML(s.name)+'</b><small>'+ (active?"Happening now":"Class period")+'</small></div>'+(active?'<span class="current-tag">NOW</span>':'')+'</div>';}).join(""):'<p class="empty-state">No classes yet. Add your periods in Schedule.</p>';
-    $("#scheduleEditor").innerHTML=schedule.map((s,i)=>'<div class="editor-row"><input aria-label="Class name" data-field="name" data-index="'+i+'" value="'+escapeAttr(s.name)+'"><input aria-label="Start time" type="time" data-field="start" data-index="'+i+'" value="'+s.start+'"><input aria-label="End time" type="time" data-field="end" data-index="'+i+'" value="'+s.end+'"><button class="delete-btn" data-delete="'+i+'" aria-label="Delete class">×</button></div>').join("")||'<p class="empty-state">No classes yet. Add your first class.</p>';
-    $$("[data-field]").forEach(inp=>inp.addEventListener("change",()=>{const i=+inp.dataset.index;schedule[i][inp.dataset.field]=inp.value;save("classroom-schedule",schedule);renderSchedule();}));
-    $$("[data-delete]").forEach(b=>b.addEventListener("click",()=>{schedule.splice(+b.dataset.delete,1);save("classroom-schedule",schedule);renderSchedule();}));
+  function renderHomeSchedule(){
+    const now=new Date(),nowMin=now.getHours()*60+now.getMinutes();
+    $("#homeSchedule").innerHTML=schedule.length?schedule.map(s=>{
+      const active=nowMin>=minutes(s.start)&&nowMin<minutes(s.end);
+      return '<div class="schedule-row"><span class="schedule-time">'+timeLabel(s.start)+' – '+timeLabel(s.end)+'</span><i class="schedule-color"></i><div><b>'+escapeHTML(s.name)+'</b><small>'+(active?"Happening now":"Class period")+'</small></div>'+(active?'<span class="current-tag">NOW</span>':'')+'</div>';
+    }).join(""):'<p class="empty-state">No classes yet. Add your periods in Schedule.</p>';
+  }
+  function renderScheduleEditor(){
+    $("#scheduleEditor").innerHTML=schedule.map((s,i)=>
+      '<div class="editor-row"><input aria-label="Class name" data-field="name" data-index="'+i+'" value="'+escapeAttr(s.name)+'"><input aria-label="Start time" type="time" data-field="start" data-index="'+i+'" value="'+s.start+'"><input aria-label="End time" type="time" data-field="end" data-index="'+i+'" value="'+s.end+'"><button class="delete-btn" data-delete="'+i+'" aria-label="Delete class">×</button></div>'
+    ).join("")||'<p class="empty-state">No classes yet. Add your first class.</p>';
+    $$("[data-field]").forEach(inp=>inp.addEventListener("change",()=>{
+      const i=+inp.dataset.index;
+      schedule[i][inp.dataset.field]=inp.value;
+      save("classroom-schedule",schedule);
+      renderHomeSchedule();
+    }));
+    $$("[data-delete]").forEach(b=>b.addEventListener("click",()=>{
+      schedule.splice(+b.dataset.delete,1);
+      save("classroom-schedule",schedule);
+      renderSchedule();
+      toast("Class removed.");
+    }));
+  }
+  function renderSchedule(){
+    renderHomeSchedule();
+    renderScheduleEditor();
   }
   $("#addClass").addEventListener("click",()=>{schedule.push({name:"New class",start:"13:00",end:"13:50"});save("classroom-schedule",schedule);renderSchedule();});
-  function tick(){const d=new Date();$("#clock").textContent=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});$("#todayDate").textContent=d.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"});const m=d.getHours()*60+d.getMinutes();const active=schedule.find(s=>m>=minutes(s.start)&&m<minutes(s.end));const next=schedule.find(s=>minutes(s.start)>m);if(active){$("#classLabel").textContent=active.name;$("#countdown").textContent=pad(Math.floor((minutes(active.end)-m-1)/60))+":"+pad((minutes(active.end)-m-1)%60)+":00";}else if(next){$("#classLabel").textContent="Next: "+next.name;const diff=minutes(next.start)-m;$("#countdown").textContent=pad(Math.floor(diff/60))+":"+pad(diff%60);}else{$("#classLabel").textContent="No upcoming class";$("#countdown").textContent="--:--";}renderSchedule();}
+  function tick(){const d=new Date();$("#clock").textContent=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});$("#todayDate").textContent=d.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"});const m=d.getHours()*60+d.getMinutes();const active=schedule.find(s=>m>=minutes(s.start)&&m<minutes(s.end));const next=schedule.find(s=>minutes(s.start)>m);if(active){$("#classLabel").textContent=active.name;$("#countdown").textContent=pad(Math.floor((minutes(active.end)-m-1)/60))+":"+pad((minutes(active.end)-m-1)%60)+":00";}else if(next){$("#classLabel").textContent="Next: "+next.name;const diff=minutes(next.start)-m;$("#countdown").textContent=pad(Math.floor(diff/60))+":"+pad(diff%60);}else{$("#classLabel").textContent="No upcoming class";$("#countdown").textContent="--:--";}renderHomeSchedule();}
   const opened=Date.now();setInterval(()=>$("#timeInClass").textContent=Math.floor((Date.now()-opened)/60000)+" min",15000);
   function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}const escapeAttr=escapeHTML;
   function renderMessages(){const box=$("#messages");box.innerHTML='<div class="message"><div class="avatar small-avatar">C</div><div><b>Classroom Bot <small>system</small></b><p>Welcome! This is a preview chat running in your browser.</p></div></div>'+messages.map(m=>'<div class="message"><div class="avatar small-avatar">U</div><div><b>You <small>'+escapeHTML(m.time)+'</small></b><p>'+escapeHTML(m.text)+'</p></div></div>').join("");box.scrollTop=box.scrollHeight;}
