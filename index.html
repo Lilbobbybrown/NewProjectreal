@@ -19,6 +19,7 @@
       <div class="side-label">WORKSPACE</div>
       <nav class="nav-list" aria-label="Main navigation">
         <button class="nav-item active" data-page="home"><span>⌂</span> Home</button>
+        <button class="nav-item" data-page="calculator"><span>＋</span> Calculator</button>
         <button class="nav-item" data-page="schedule"><span>▦</span> Schedule</button>
         <button class="nav-item" data-page="chat"><span>◌</span> Chat <i class="nav-pill">NEW</i></button>
         <button class="nav-item" data-page="games"><span>▣</span> Games</button>
@@ -46,6 +47,16 @@
 
       <div class="content-wrap">
         <section class="page active" id="page-home">
+          <div class="page-heading"><div class="eyebrow">YOUR WORKSPACE</div><h1>Welcome to Classroom<span class="accent">.</span></h1><p class="muted">Your school-day hub. Choose a tool from the navigation to get started.</p></div>
+          <div class="home-tools-grid">
+            <button class="home-tool-card" data-go="calculator"><span class="home-tool-icon">＋</span><span><b>Calculator</b><small>Quick calculations and secret-code entry</small></span><span class="home-tool-arrow">↗</span></button>
+            <button class="home-tool-card" data-go="schedule"><span class="home-tool-icon">▦</span><span><b>Schedule</b><small>Manage your class periods</small></span><span class="home-tool-arrow">↗</span></button>
+            <button class="home-tool-card" data-go="games"><span class="home-tool-icon">▣</span><span><b>Mini games</b><small>Take a quick break</small></span><span class="home-tool-arrow">↗</span></button>
+            <button class="home-tool-card" data-go="pets"><span class="home-tool-icon">♧</span><span><b>Pet Kingdom</b><small>Adopt and train a companion</small></span><span class="home-tool-arrow">↗</span></button>
+          </div>
+        </section>
+
+        <section class="page" id="page-calculator">
           <div class="page-heading"><div class="eyebrow">CLASSROOM TOOL</div><h1>Calculator<span class="accent">.</span></h1><p class="muted">A clean calculator for quick answers. You can use the keypad or your keyboard.</p></div>
           <div class="calculator-layout">
             <article class="panel calculator-panel">
