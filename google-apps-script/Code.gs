@@ -68,6 +68,11 @@ function register_(r) {
     const accounts = sheet_(ACCOUNT_SHEETS.accounts), pending = sheet_(ACCOUNT_SHEETS.pending);
     const existing = accounts.getDataRange().getValues().slice(1);
     if (existing.some(row => email_(row[1]) === email || String(row[2]).toLowerCase() === username.toLowerCase())) return fail_("That email or username is already registered.");
+    const pendingAll = pending.getDataRange().getValues();
+    for (let i = pendingAll.length - 1; i >= 1; i--) {
+      const row = pendingAll[i];
+      if (Number(row[5]) < Date.now()) pending.deleteRow(i + 1);
+    }
     const pendingRows = pending.getDataRange().getValues().slice(1);
     if (pendingRows.some(row => email_(row[0]) === email || String(row[1]).toLowerCase() === username.toLowerCase())) return fail_("A registration is already pending for that email or username. Verify the code or try again later.");
     const salt = Utilities.getUuid() + Utilities.getUuid();
