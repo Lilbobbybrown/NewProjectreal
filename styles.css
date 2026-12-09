@@ -583,3 +583,29 @@ h2 { color: #eaf0ff; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Calculator homepage */
+.calculator-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(270px,.8fr);gap:16px;max-width:980px}
+.calculator-panel{max-width:560px;padding:20px}
+.calculator-display{min-height:120px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:10px;padding:18px 15px;margin-bottom:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#0a1220,#101b2d);overflow:hidden}
+.calc-expression{min-height:20px;color:#8e9db6;font-size:13px;overflow-wrap:anywhere}
+.calc-result{max-width:100%;color:#f1f4ff;font:600 clamp(32px,5vw,46px) "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.calculator-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.calc-key{min-height:62px;border:1px solid var(--line);border-radius:13px;background:rgba(34,49,73,.78);color:#eff3ff;font:600 19px "DM Sans",sans-serif;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.calc-key:hover{transform:translateY(-2px);background:#30415f;border-color:var(--line-strong)}
+.calc-key:active{transform:scale(.97)}
+.calc-muted{color:#bcb0ff;background:rgba(119,101,211,.13)}
+.calc-op{color:#c6bcff;background:rgba(119,101,211,.2)}
+.calc-equals{border-color:transparent;background:linear-gradient(135deg,#b1a1ff,#8299ff);color:#10152a}
+.code-panel{align-self:start}
+.secret-form{display:flex;gap:8px;margin-top:18px}
+.secret-form input{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line-strong);border-radius:10px;outline:none;background:#0c1422;color:#eff3ff}
+.secret-form input:focus{border-color:rgba(166,148,255,.75);box-shadow:0 0 0 3px rgba(166,148,255,.11)}
+.secret-message{margin-top:13px;color:#91a0b9;font-size:11px}
+.secret-unlocked{margin-top:18px;padding:16px;border:1px solid rgba(105,217,173,.22);border-radius:12px;background:rgba(35,78,70,.18);color:#9ce7c6}
+.secret-unlocked[hidden]{display:none}
+.secret-unlocked b{display:block;margin-top:7px;color:#d9ffed}
+.secret-unlocked p{margin:4px 0 0;color:#9bb9ad;font-size:12px}
+.unlock-icon{font-size:24px}
+@media(max-width:760px){.calculator-layout{grid-template-columns:1fr}.calculator-panel{max-width:none}.calc-key{min-height:56px}}
