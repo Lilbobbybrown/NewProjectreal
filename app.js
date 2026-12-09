@@ -91,4 +91,47 @@
   function renderLinks(){$("#savedLinks").innerHTML=links.length?links.map((l,i)=>'<div class="saved-link"><span>↗</span><b>'+escapeHTML(l.title)+'</b><a href="'+escapeAttr(l.url)+'" target="_blank" rel="noopener noreferrer">Open link ↗</a><button data-remove-link="'+i+'" aria-label="Remove link">×</button></div>').join(""):'<p class="empty-state">No links saved yet.</p>';$$("[data-remove-link]").forEach(b=>b.onclick=()=>{links.splice(+b.dataset.removeLink,1);save("classroom-links",links);renderLinks();});}
   $("#linkForm").addEventListener("submit",e=>{e.preventDefault();const title=$("#linkTitle").value.trim(),url=$("#linkUrl").value.trim();try{const parsed=new URL(url);if(!["http:","https:"].includes(parsed.protocol))throw Error();links.push({title,url:parsed.href});save("classroom-links",links);e.target.reset();renderLinks();}catch{toast("Enter a valid http or https link.");}});
   renderTasks();renderSchedule();renderMessages();renderTic();resetMemory();renderPet();renderLinks();tick();renderStats();setInterval(tick,10000);
+
+  // Calculator and local secret-code demo. This is browser-only, not secure authentication.
+  (() => {
+    const byId = id => document.getElementById(id);
+    const expressionEl = byId("calcExpression"), resultEl = byId("calcResult");
+    if (!expressionEl || !resultEl) return;
+    let expression = "";
+    const render = () => { expressionEl.textContent = expression || "Ready"; };
+    const calculate = input => {
+      if (!/^[0-9+*/().%\\s-]+$/.test(input)) throw new Error("Invalid expression");
+      const tokens = input.match(/(?:\\d+\\.?\\d*|\\.\\d+|[()+*/% -])/g) || [];
+      if (tokens.join("").replace(/\\s/g,"") !== input.replace(/\\s/g,"")) throw new Error("Invalid expression");
+      let pos=0;
+      const parseExpression=()=>{let value=parseTerm();while(tokens[pos]==="+"||tokens[pos]==="-"){const op=tokens[pos++],right=parseTerm();value=op==="+"?value+right:value-right;}return value;};
+      const parseTerm=()=>{let value=parseFactor();while(["*","/","%"].includes(tokens[pos])){const op=tokens[pos++],right=parseFactor();if((op==="/"||op==="%")&&right===0)throw new Error("Cannot divide by zero");value=op==="*"?value*right:op==="/"?value/right:value%right;}return value;};
+      const parseFactor=()=>{if(tokens[pos]==="+"){pos++;return parseFactor();}if(tokens[pos]==="-"){pos++;return -parseFactor();}if(tokens[pos]==="("){pos++;const v=parseExpression();if(tokens[pos++]!==")")throw new Error("Missing )");return v;}const t=tokens[pos++];if(t===undefined||!/^\\d*\\.?\\d+$/.test(t))throw new Error("Check the expression");return Number(t);};
+      if(!tokens.length) return 0;
+      const value=parseExpression();if(pos!==tokens.length||!Number.isFinite(value))throw new Error("Check the expression");return value;
+    };
+    const enter = value => { if(expression.length<48){expression+=value;render();} };
+    byId("calculatorKeys").addEventListener("click",e=>{
+      const button=e.target.closest("button");if(!button)return;
+      if(button.dataset.calc==="clear"){expression="";resultEl.textContent="0";render();return;}
+      if(button.dataset.calc==="delete"){expression=expression.slice(0,-1);render();return;}
+      if(button.dataset.calc==="equals"){try{const result=calculate(expression);resultEl.textContent=String(Number(result.toPrecision(12)));expression=String(Number(result.toPrecision(12)));render();}catch(err){resultEl.textContent=err.message;}return;}
+      if(button.dataset.value)enter(button.dataset.value);
+    });
+    document.addEventListener("keydown",e=>{
+      if(!document.getElementById("page-home").classList.contains("active"))return;
+      if(/^[0-9()+*/.%]$/.test(e.key))enter(e.key);
+      else if(e.key==="-"||e.key==="+")enter(e.key);
+      else if(e.key==="Backspace"){expression=expression.slice(0,-1);render();}
+      else if(e.key==="Escape"){expression="";resultEl.textContent="0";render();}
+      else if(e.key==="Enter"||e.key==="="){try{const result=calculate(expression);resultEl.textContent=String(Number(result.toPrecision(12)));expression=String(Number(result.toPrecision(12)));render();}catch(err){resultEl.textContent=err.message;}}
+    });
+    const codes=()=>{try{return JSON.parse(localStorage.getItem("classroom-secret-codes"))||["4259"];}catch{return ["4259"];}};
+    byId("secretCodeForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      const input=byId("secretCodeInput"),message=byId("secretCodeMessage"),unlocked=byId("secretUnlocked");
+      if(codes().includes(input.value.trim())){message.textContent="";unlocked.hidden=false;input.value="";}
+      else{unlocked.hidden=true;message.textContent="That code isn't correct. Try again.";}
+    });
+  })();
 })();
