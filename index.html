@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>Home - Classroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="home"><span class="brand-mark">C</span><span>Classroom<span class="brand-dot">.</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="home"><span>⌂</span> Home</button>
+        <button class="nav-item" data-page="schedule"><span>▦</span> Schedule</button>
+        <button class="nav-item" data-page="chat"><span>◌</span> Chat <i class="nav-pill">NEW</i></button>
+        <button class="nav-item" data-page="games"><span>▣</span> Games</button>
+        <button class="nav-item" data-page="pets"><span>♧</span> Pet Kingdom</button>
+        <button class="nav-item" data-page="entertainment"><span>♫</span> Entertainment</button>
+        <button class="nav-item" data-page="updates"><span>✧</span> Updates</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-label">YOUR SPACE</div>
+        <div class="profile-mini"><div class="avatar">U</div><div><b>Student</b><small>Level 1 · Starter</small></div><span class="online-dot"></span></div>
+        <div class="sidebar-note">A better place to spend your school day.</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="pageName">Home</strong></div>
+        <div class="topbar-right">
+          <div class="class-chip"><span class="live-dot"></span><span id="classLabel">No class selected</span><b id="countdown">--:--</b></div>
+          <div class="clock" id="clock">--:--</div>
+          <button class="avatar top-avatar" title="Profile">U</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page active" id="page-home">
+          <div class="welcome-row"><div><div class="eyebrow">YOUR STUDENT HUB</div><h1>Welcome back<span class="accent">.</span></h1><p class="muted">Your space for classes, friends, games, and everything in between.</p></div><div class="date-card"><span> TODAY </span><b id="todayDate">—</b></div></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-icon purple">◷</div><span>Time in class</span><strong id="timeInClass">0 min</strong><small>Since opening this page</small></article>
+            <article class="stat-card"><div class="stat-icon blue">⚡</div><span>Experience</span><strong id="xpValue">0 XP</strong><small>Keep exploring to earn XP</small></article>
+            <article class="stat-card"><div class="stat-icon gold">◈</div><span>Coins</span><strong id="coinValue">25</strong><small>Spend them in Pet Kingdom</small></article>
+            <article class="stat-card"><div class="stat-icon green">✓</div><span>Tasks completed</span><strong id="taskValue">0 / 3</strong><small>Your daily checklist</small></article>
+          </div>
+          <div class="home-grid">
+            <article class="panel schedule-panel"><div class="panel-head"><div><div class="eyebrow">UP NEXT</div><h2>Today's schedule</h2></div><button class="text-button" data-go="schedule">Edit schedule ↗</button></div><div id="homeSchedule" class="schedule-list"></div></article>
+            <article class="panel tasks-panel"><div class="panel-head"><div><div class="eyebrow">STAY ON TRACK</div><h2>Daily quests</h2></div><span class="tiny-tag">+ XP</span></div><div class="task-list" id="taskList"><label class="task"><input type="checkbox" data-task="0"><span><b>Check your schedule</b><small>Know what's coming up</small></span><em>+10 XP</em></label><label class="task"><input type="checkbox" data-task="1"><span><b>Visit Pet Kingdom</b><small>Check on your collection</small></span><em>+10 XP</em></label><label class="task"><input type="checkbox" data-task="2"><span><b>Play a quick game</b><small>Take a short brain break</small></span><em>+10 XP</em></label></div></article>
+          </div>
+          <article class="panel quick-panel"><div class="panel-head"><div><div class="eyebrow">JUMP BACK IN</div><h2>Quick access</h2></div></div><div class="quick-grid"><button class="quick-card" data-go="chat"><span class="quick-icon blue">◌</span><b>Community chat</b><small>Local demo chat</small><span class="quick-arrow">↗</span></button><button class="quick-card" data-go="games"><span class="quick-icon purple">▣</span><b>Mini games</b><small>Play and earn XP</small><span class="quick-arrow">↗</span></button><button class="quick-card" data-go="pets"><span class="quick-icon gold">♧</span><b>Pet Kingdom</b><small>Grow your collection</small><span class="quick-arrow">↗</span></button><button class="quick-card" data-go="entertainment"><span class="quick-icon green">♫</span><b>Entertainment</b><small>Your media links</small><span class="quick-arrow">↗</span></button></div></article>
+        </section>
+
+        <section class="page" id="page-schedule"><div class="page-heading"><div class="eyebrow">PLAN YOUR DAY</div><h1>Schedule<span class="accent">.</span></h1><p class="muted">Add your own periods and set their start and end times.</p></div><article class="panel"><div class="panel-head"><div><h2>Your classes</h2><p class="muted small">Times are saved in this browser.</p></div><button class="primary-btn" id="addClass">＋ Add class</button></div><div id="scheduleEditor" class="editor-list"></div></article></section>
+
+        <section class="page" id="page-chat"><div class="page-heading"><div class="eyebrow">SAY HELLO</div><h1>Community chat<span class="accent">.</span></h1><p class="muted">A local preview chat. Messages are only stored in this browser.</p></div><article class="panel chat-panel"><div class="chat-toolbar"><div><span class="live-dot"></span> Classroom lounge <small> · demo room</small></div><span class="tiny-tag">LOCAL PREVIEW</span></div><div class="messages" id="messages"><div class="message"><div class="avatar small-avatar">C</div><div><b>Classroom Bot <small>just now</small></b><p>Welcome! This is a preview chat running in your browser.</p></div></div></div><form id="chatForm" class="chat-form"><input id="chatInput" maxlength="240" placeholder="Write a message…" autocomplete="off"><button class="primary-btn" type="submit">Send</button></form></article></section>
+
+        <section class="page" id="page-games"><div class="page-heading"><div class="eyebrow">TAKE A BREAK</div><h1>Mini games<span class="accent">.</span></h1><p class="muted">Small games built right into the page.</p></div><div class="games-grid"><article class="panel game-card"><div class="eyebrow">GAME 01</div><h2>Tic-tac-toe</h2><p class="muted small">Get three in a row. You are X.</p><div class="tic-board" id="ticBoard"></div><div class="game-footer"><span id="ticStatus">Your turn</span><button class="text-button" id="ticReset">Restart ↻</button></div></article><article class="panel game-card"><div class="eyebrow">GAME 02</div><h2>Memory match</h2><p class="muted small">Find all matching pairs.</p><div class="memory-board" id="memoryBoard"></div><div class="game-footer"><span id="memoryStatus">0 / 6 pairs</span><button class="text-button" id="memoryReset">New game ↻</button></div></article></div></section>
+
+        <section class="page" id="page-pets"><div class="page-heading"><div class="eyebrow">COLLECT · CARE · GROW</div><h1>Pet Kingdom<span class="accent">.</span></h1><p class="muted">Collect friendly companions with your coins.</p></div><div class="pet-layout"><article class="panel pet-feature"><div class="pet-orb">🐾</div><div class="eyebrow">YOUR COMPANION</div><h2 id="petName">No pet yet</h2><p class="muted" id="petDescription">Adopt your first companion to get started.</p><div class="pet-stats"><span>LEVEL <b id="petLevel">—</b></span><span>HAPPINESS <b id="petHappiness">—</b></span></div><button class="primary-btn" id="trainPet">Train pet · 5 coins</button></article><article class="panel shop-panel"><div class="panel-head"><div><div class="eyebrow">THE SHOP</div><h2>Adopt a companion</h2></div><span class="coin-chip">◈ <b id="shopCoins">25</b></span></div><div class="shop-item"><div class="shop-emoji">🐱</div><div><b>Pixel the Cat</b><small>Common · Curious</small></div><button class="secondary-btn" id="buyCat">10 ◈</button></div><div class="shop-item"><div class="shop-emoji">🐶</div><div><b>Nova the Dog</b><small>Common · Loyal</small></div><button class="secondary-btn" id="buyDog">15 ◈</button></div><div class="shop-item"><div class="shop-emoji">🐸</div><div><b>Sprout the Frog</b><small>Uncommon · Cheerful</small></div><button class="secondary-btn" id="buyFrog">20 ◈</button></div></article></div></section>
+
+        <section class="page" id="page-entertainment"><div class="page-heading"><div class="eyebrow">YOUR MEDIA SPACE</div><h1>Entertainment<span class="accent">.</span></h1><p class="muted">Keep links to music, videos, shows, and reading in one place.</p></div><article class="panel"><div class="panel-head"><div><h2>Saved links</h2><p class="muted small">Add links you are allowed to access.</p></div></div><form id="linkForm" class="link-form"><input id="linkTitle" placeholder="Name (e.g. Study playlist)" required maxlength="60"><input id="linkUrl" type="url" placeholder="https://…" required><button class="primary-btn">Add link</button></form><div id="savedLinks" class="saved-links"><p class="empty-state">No links saved yet.</p></div></article></section>
+
+        <section class="page" id="page-updates"><div class="page-heading"><div class="eyebrow">WHAT'S NEW</div><h1>Updates<span class="accent">.</span></h1><p class="muted">A quick look at what's included in this first build.</p></div><article class="panel updates-list"><div class="update-item"><span class="update-icon">✦</span><div><b>Classroom dashboard</b><p>Dark responsive layout, quick links, stats, and a live clock.</p></div><span class="version">V1</span></div><div class="update-item"><span class="update-icon">▦</span><div><b>Custom schedule</b><p>Create and edit class periods with a live countdown.</p></div><span class="version">V1</span></div><div class="update-item"><span class="update-icon">▣</span><div><b>Built-in mini games</b><p>Tic-tac-toe and memory match work locally.</p></div><span class="version">V1</span></div><div class="update-item"><span class="update-icon">♧</span><div><b>Pet Kingdom</b><p>Adopt and train companions with demo coins.</p></div><span class="version">V1</span></div><div class="notice"><b>Important:</b> This is the first frontend build. Accounts, shared chat, real multiplayer, admin permissions, and synced data need a secure backend and database; they are not simulated as real services here.</div></article></section>
+        <footer class="footer">CLASSROOM <span>·</span> Your school-day hub <span class="footer-right">Built for learning and fun</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
