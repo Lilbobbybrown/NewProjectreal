@@ -46,18 +46,20 @@
 
       <div class="content-wrap">
         <section class="page active" id="page-home">
-          <div class="welcome-row"><div><div class="eyebrow">YOUR STUDENT HUB</div><h1>Welcome back<span class="accent">.</span></h1><p class="muted">Your space for classes, friends, games, and everything in between.</p></div><div class="date-card"><span> TODAY </span><b id="todayDate">—</b></div></div>
-          <div class="stat-grid">
-            <article class="stat-card"><div class="stat-icon purple">◷</div><span>Time in class</span><strong id="timeInClass">0 min</strong><small>Since opening this page</small></article>
-            <article class="stat-card"><div class="stat-icon blue">⚡</div><span>Experience</span><strong id="xpValue">0 XP</strong><small>Keep exploring to earn XP</small></article>
-            <article class="stat-card"><div class="stat-icon gold">◈</div><span>Coins</span><strong id="coinValue">25</strong><small>Spend them in Pet Kingdom</small></article>
-            <article class="stat-card"><div class="stat-icon green">✓</div><span>Tasks completed</span><strong id="taskValue">0 / 3</strong><small>Your daily checklist</small></article>
+          <div class="page-heading"><div class="eyebrow">CLASSROOM TOOL</div><h1>Calculator<span class="accent">.</span></h1><p class="muted">A clean calculator for quick answers. You can use the keypad or your keyboard.</p></div>
+          <div class="calculator-layout">
+            <article class="panel calculator-panel">
+              <div class="calculator-display"><div id="calcExpression" class="calc-expression" aria-live="polite">Ready</div><output id="calcResult" class="calc-result" aria-live="polite">0</output></div>
+              <div class="calculator-keys" id="calculatorKeys">
+                <button class="calc-key calc-muted" data-calc="clear">AC</button><button class="calc-key calc-muted" data-calc="delete">⌫</button><button class="calc-key calc-muted" data-value="%">%</button><button class="calc-key calc-op" data-value="/">÷</button>
+                <button class="calc-key" data-value="7">7</button><button class="calc-key" data-value="8">8</button><button class="calc-key" data-value="9">9</button><button class="calc-key calc-op" data-value="*">×</button>
+                <button class="calc-key" data-value="4">4</button><button class="calc-key" data-value="5">5</button><button class="calc-key" data-value="6">6</button><button class="calc-key calc-op" data-value="-">−</button>
+                <button class="calc-key" data-value="1">1</button><button class="calc-key" data-value="2">2</button><button class="calc-key" data-value="3">3</button><button class="calc-key calc-op" data-value="+">+</button>
+                <button class="calc-key calc-muted" data-value="(">(</button><button class="calc-key" data-value="0">0</button><button class="calc-key calc-muted" data-value=".">.</button><button class="calc-key calc-equals" data-calc="equals">=</button>
+              </div>
+            </article>
+            <article class="panel code-panel"><div class="eyebrow">EXTRA ACCESS</div><h2>Enter a secret code</h2><p class="muted small">Enter the code to reveal the hidden message.</p><form id="secretCodeForm" class="secret-form"><input id="secretCodeInput" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="Enter code" aria-label="Secret code"><button class="primary-btn" type="submit">Unlock</button></form><div id="secretCodeMessage" class="secret-message" role="status">A code is required to unlock this section.</div><div id="secretUnlocked" class="secret-unlocked" hidden><span class="unlock-icon">✦</span><b>Access granted</b><p>You've unlocked the secret area.</p></div></article>
           </div>
-          <div class="home-grid">
-            <article class="panel schedule-panel"><div class="panel-head"><div><div class="eyebrow">UP NEXT</div><h2>Today's schedule</h2></div><button class="text-button" data-go="schedule">Edit schedule ↗</button></div><div id="homeSchedule" class="schedule-list"></div></article>
-            <article class="panel tasks-panel"><div class="panel-head"><div><div class="eyebrow">STAY ON TRACK</div><h2>Daily quests</h2></div><span class="tiny-tag">+ XP</span></div><div class="task-list" id="taskList"><label class="task"><input type="checkbox" data-task="0"><span><b>Check your schedule</b><small>Know what's coming up</small></span><em>+10 XP</em></label><label class="task"><input type="checkbox" data-task="1"><span><b>Visit Pet Kingdom</b><small>Check on your collection</small></span><em>+10 XP</em></label><label class="task"><input type="checkbox" data-task="2"><span><b>Play a quick game</b><small>Take a short brain break</small></span><em>+10 XP</em></label></div></article>
-          </div>
-          <article class="panel quick-panel"><div class="panel-head"><div><div class="eyebrow">JUMP BACK IN</div><h2>Quick access</h2></div></div><div class="quick-grid"><button class="quick-card" data-go="chat"><span class="quick-icon blue">◌</span><b>Community chat</b><small>Local demo chat</small><span class="quick-arrow">↗</span></button><button class="quick-card" data-go="games"><span class="quick-icon purple">▣</span><b>Mini games</b><small>Play and earn XP</small><span class="quick-arrow">↗</span></button><button class="quick-card" data-go="pets"><span class="quick-icon gold">♧</span><b>Pet Kingdom</b><small>Grow your collection</small><span class="quick-arrow">↗</span></button><button class="quick-card" data-go="entertainment"><span class="quick-icon green">♫</span><b>Entertainment</b><small>Your media links</small><span class="quick-arrow">↗</span></button></div></article>
         </section>
 
         <section class="page" id="page-schedule"><div class="page-heading"><div class="eyebrow">PLAN YOUR DAY</div><h1>Schedule<span class="accent">.</span></h1><p class="muted">Add your own periods and set their start and end times.</p></div><article class="panel"><div class="panel-head"><div><h2>Your classes</h2><p class="muted small">Times are saved in this browser.</p></div><button class="primary-btn" id="addClass">＋ Add class</button></div><div id="scheduleEditor" class="editor-list"></div></article></section>
