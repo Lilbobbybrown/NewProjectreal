@@ -617,3 +617,23 @@ h2 { color: #eaf0ff; }
 .secret-message{line-height:1.6}
 @media(max-width:850px){.calculator-layout{grid-template-columns:minmax(0,1fr);max-width:560px}.code-panel{width:100%}}
 @media(max-width:560px){.home-tools-grid{grid-template-columns:1fr;gap:9px}.home-tool-card{padding:15px}.calculator-panel{padding:13px}.calculator-keys{gap:7px}.calc-key{min-height:58px;border-radius:12px}.calculator-display{min-height:125px;padding:16px}}
+
+
+/* Calculator-only landing screen */
+#classroomApp[hidden]{display:none!important}
+.calculator-gate{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:#f2f3f5;color:#17191e;font-family:Arial,Helvetica,sans-serif}
+.gate-calculator{width:min(100%,370px);padding:18px;border:1px solid #d9dce2;border-radius:24px;background:#fff;box-shadow:0 18px 55px rgba(20,27,40,.13)}
+.gate-top{display:flex;align-items:center;gap:9px;padding:3px 3px 17px;color:#30343b;font-size:14px;font-weight:600}
+.gate-brand-dot{width:9px;height:9px;border-radius:50%;background:#6686d7}
+.gate-mode{margin-left:auto;color:#9aa0aa;font-size:9px;letter-spacing:1.2px}
+.gate-display{min-height:116px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;gap:8px;padding:16px 10px 19px;border-radius:15px;background:#f5f6f8;overflow:hidden}
+.gate-expression{min-height:22px;max-width:100%;color:#8b929e;font-size:15px;overflow-wrap:anywhere}
+.gate-result{max-width:100%;color:#171a20;font-size:42px;line-height:1.15;font-weight:400;overflow-wrap:anywhere}
+.gate-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.gate-keys button{min-width:0;height:62px;border:0;border-radius:15px;background:#f0f2f5;color:#20242b;font-size:21px;font-weight:500;cursor:pointer;transition:background .15s,transform .15s}
+.gate-keys button:hover{background:#e4e8ef}
+.gate-keys button:active{transform:scale(.96)}
+.gate-keys .gate-function{background:#e7ebf2;color:#536174}
+.gate-keys .gate-operator{background:#e8efff;color:#3868c5}
+.gate-keys .gate-equals{background:#527bd5;color:#fff}
+@media(max-width:420px){.gate-calculator{padding:14px;border-radius:20px}.gate-keys{gap:8px}.gate-keys button{height:58px}}
