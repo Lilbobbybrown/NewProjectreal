@@ -92,46 +92,47 @@
   $("#linkForm").addEventListener("submit",e=>{e.preventDefault();const title=$("#linkTitle").value.trim(),url=$("#linkUrl").value.trim();try{const parsed=new URL(url);if(!["http:","https:"].includes(parsed.protocol))throw Error();links.push({title,url:parsed.href});save("classroom-links",links);e.target.reset();renderLinks();}catch{toast("Enter a valid http or https link.");}});
   renderTasks();renderSchedule();renderMessages();renderTic();resetMemory();renderPet();renderLinks();tick();renderStats();setInterval(tick,10000);
 
-  // Calculator and local secret-code demo. This is browser-only, not secure authentication.
+  // Calculator landing screen: the secret code is entered directly on the keypad.
   (() => {
-    const byId = id => document.getElementById(id);
-    const expressionEl = byId("calcExpression"), resultEl = byId("calcResult");
-    if (!expressionEl || !resultEl) return;
-    let expression = "";
-    const render = () => { expressionEl.textContent = expression || "Ready"; };
-    const calculate = input => {
-      if (!/^[0-9+*/().%\\s-]+$/.test(input)) throw new Error("Invalid expression");
-      const tokens = input.match(/(?:\\d+\\.?\\d*|\\.\\d+|[()+*/% -])/g) || [];
-      if (tokens.join("").replace(/\\s/g,"") !== input.replace(/\\s/g,"")) throw new Error("Invalid expression");
-      let pos=0;
-      const parseExpression=()=>{let value=parseTerm();while(tokens[pos]==="+"||tokens[pos]==="-"){const op=tokens[pos++],right=parseTerm();value=op==="+"?value+right:value-right;}return value;};
-      const parseTerm=()=>{let value=parseFactor();while(["*","/","%"].includes(tokens[pos])){const op=tokens[pos++],right=parseFactor();if((op==="/"||op==="%")&&right===0)throw new Error("Cannot divide by zero");value=op==="*"?value*right:op==="/"?value/right:value%right;}return value;};
-      const parseFactor=()=>{if(tokens[pos]==="+"){pos++;return parseFactor();}if(tokens[pos]==="-"){pos++;return -parseFactor();}if(tokens[pos]==="("){pos++;const v=parseExpression();if(tokens[pos++]!==")")throw new Error("Missing )");return v;}const t=tokens[pos++];if(t===undefined||!/^\\d*\\.?\\d+$/.test(t))throw new Error("Check the expression");return Number(t);};
-      if(!tokens.length) return 0;
-      const value=parseExpression();if(pos!==tokens.length||!Number.isFinite(value))throw new Error("Check the expression");return value;
+    const gate=document.getElementById("calculatorGate");
+    const app=document.getElementById("classroomApp");
+    const keys=document.getElementById("gateKeys");
+    const expressionEl=document.getElementById("gateExpression");
+    const resultEl=document.getElementById("gateResult");
+    if(!gate||!app||!keys||!expressionEl||!resultEl)return;
+    let expression="";
+    const render=()=>{expressionEl.textContent=expression||" ";};
+    const unlock=()=>{gate.hidden=true;app.hidden=false;window.scrollTo(0,0);};
+    const calculate=input=>{
+      if(!/^[0-9+*/().%\s-]+$/.test(input))throw Error("Invalid expression");
+      const tokens=input.match(/(?:\d+\.?\d*|\.\d+|[()+*/% -])/g)||[];
+      if(tokens.join("").replace(/\s/g,"")!==input.replace(/\s/g,""))throw Error("Invalid expression");
+      let p=0;
+      const expr=()=>{let v=term();while(tokens[p]==="+"||tokens[p]==="-"){const op=tokens[p++],r=term();v=op==="+"?v+r:v-r;}return v;};
+      const term=()=>{let v=factor();while(["*","/","%"].includes(tokens[p])){const op=tokens[p++],r=factor();if((op==="/"||op==="%")&&r===0)throw Error("Cannot divide by zero");v=op==="*"?v*r:op==="/"?v/r:v%r;}return v;};
+      const factor=()=>{if(tokens[p]==="+"){p++;return factor();}if(tokens[p]==="-"){p++;return -factor();}if(tokens[p]==="("){p++;const v=expr();if(tokens[p++]!==")")throw Error("Missing )");return v;}const t=tokens[p++];if(t===undefined||!/^\d*\.?\d+$/.test(t))throw Error("Check expression");return Number(t);};
+      if(!tokens.length)return 0;
+      const v=expr();if(p!==tokens.length||!Number.isFinite(v))throw Error("Check expression");return v;
     };
-    const enter = value => { if(expression.length<48){expression+=value;render();} };
-    byId("calculatorKeys").addEventListener("click",e=>{
-      const button=e.target.closest("button");if(!button)return;
-      if(button.dataset.calc==="clear"){expression="";resultEl.textContent="0";render();return;}
-      if(button.dataset.calc==="delete"){expression=expression.slice(0,-1);render();return;}
-      if(button.dataset.calc==="equals"){try{const result=calculate(expression);resultEl.textContent=String(Number(result.toPrecision(12)));expression=String(Number(result.toPrecision(12)));render();}catch(err){resultEl.textContent=err.message;}return;}
-      if(button.dataset.value)enter(button.dataset.value);
+    const enter=value=>{if(expression.length<48){expression+=value;render();}};
+    const equals=()=>{
+      if(expression.trim()==="4259"){unlock();return;}
+      try{const v=calculate(expression);const out=String(Number(v.toPrecision(12)));resultEl.textContent=out;expression=out;render();}
+      catch(err){resultEl.textContent=err.message;}
+    };
+    keys.addEventListener("click",e=>{
+      const b=e.target.closest("button");if(!b)return;
+      if(b.dataset.action==="clear"){expression="";resultEl.textContent="0";render();}
+      else if(b.dataset.action==="delete"){expression=expression.slice(0,-1);render();}
+      else if(b.dataset.action==="equals")equals();
+      else if(b.dataset.value!==undefined)enter(b.dataset.value.trim());
     });
     document.addEventListener("keydown",e=>{
-      if(!document.getElementById("page-calculator").classList.contains("active"))return;
-      if(/^[0-9()+*/.%]$/.test(e.key))enter(e.key);
-      else if(e.key==="-"||e.key==="+")enter(e.key);
+      if(gate.hidden)return;
+      if(/^[0-9()+*/.%]$/.test(e.key)||e.key==="-"||e.key==="+")enter(e.key);
       else if(e.key==="Backspace"){expression=expression.slice(0,-1);render();}
       else if(e.key==="Escape"){expression="";resultEl.textContent="0";render();}
-      else if(e.key==="Enter"||e.key==="="){try{const result=calculate(expression);resultEl.textContent=String(Number(result.toPrecision(12)));expression=String(Number(result.toPrecision(12)));render();}catch(err){resultEl.textContent=err.message;}}
-    });
-    const codes=()=>{try{return JSON.parse(localStorage.getItem("classroom-secret-codes"))||["4259"];}catch{return ["4259"];}};
-    byId("secretCodeForm").addEventListener("submit",e=>{
-      e.preventDefault();
-      const input=byId("secretCodeInput"),message=byId("secretCodeMessage"),unlocked=byId("secretUnlocked");
-      if(codes().includes(input.value.trim())){message.textContent="";unlocked.hidden=false;input.value="";}
-      else{unlocked.hidden=true;message.textContent="That code isn't correct. Try again.";}
+      else if(e.key==="Enter"||e.key==="="){e.preventDefault();equals();}
     });
   })();
 })();
