@@ -6,16 +6,21 @@
   const status = $("#authStatus");
   const forms = ["login","register","verify","forgot","reset"];
   let frameReady = false;
+  let resolveBridgeReady;
+  const bridgeReady = new Promise(resolve => { resolveBridgeReady = resolve; });
   let pending = new Map();
 
   const endpoint = String(window.CLASSROOM_AUTH_URL || "").trim();
-  if (endpoint) {
-    frame.addEventListener("load", () => { frameReady = true; });
-    frame.src = endpoint;
-  }
+  if (endpoint) frame.src = endpoint;
 
   window.addEventListener("message", event => {
-    if (event.source !== frame.contentWindow || !event.data || event.data.kind !== "classroom-auth-result") return;
+    if (event.source !== frame.contentWindow || !event.data) return;
+    if (event.data.kind === "classroom-auth-ready") {
+      frameReady = true;
+      resolveBridgeReady();
+      return;
+    }
+    if (event.data.kind !== "classroom-auth-result") return;
     const item = pending.get(event.data.id);
     if (!item) return;
     clearTimeout(item.timer);
@@ -30,8 +35,17 @@
         return;
       }
       if (!frameReady) {
-        await new Promise(done => frame.addEventListener("load", done, {once:true}));
-        frameReady = true;
+        let readyTimer;
+        try {
+          await Promise.race([
+            bridgeReady,
+            new Promise((_, reject) => {
+              readyTimer = setTimeout(() => reject(new Error("The account bridge did not finish loading. Check the Apps Script deployment and try again.")), 15000);
+            })
+          ]);
+        } finally {
+          clearTimeout(readyTimer);
+        }
       }
       const id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
       const timer = setTimeout(() => { pending.delete(id); reject(new Error("The account service did not respond. Please try again.")); }, 25000);
