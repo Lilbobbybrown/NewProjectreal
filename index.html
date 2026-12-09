@@ -9,9 +9,56 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
 </head>
 <body>
-  <div class="app-shell">
+
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <a class="brand auth-brand" href="#"><span class="brand-mark">C</span><span>Classroom<span class="brand-dot">.</span></span></a>
+      <div class="eyebrow">YOUR STUDENT HUB</div>
+      <h1 id="authTitle">Welcome back<span class="accent">.</span></h1>
+      <p class="muted auth-subtitle" id="authSubtitle">Sign in with your school account to continue.</p>
+      <form id="loginForm" class="auth-form">
+        <label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="20" placeholder="Your username"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Your password"></label>
+        <button class="primary-btn auth-submit" type="submit">Sign in</button>
+        <button class="auth-link" type="button" data-auth-view="forgot">Forgot password?</button>
+        <p class="auth-switch">New here? <button class="auth-link" type="button" data-auth-view="register">Create an account</button></p>
+      </form>
+      <form id="registerForm" class="auth-form" hidden>
+        <label>School email<input name="email" type="email" autocomplete="email" required placeholder="you@mfisd.org"></label>
+        <label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" placeholder="3–20 letters, numbers, or _"></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="128" placeholder="At least 10 characters"></label>
+        <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" required minlength="10" maxlength="128" placeholder="Enter it again"></label>
+        <button class="primary-btn auth-submit" type="submit">Create account</button>
+        <p class="auth-switch">Already registered? <button class="auth-link" type="button" data-auth-view="login">Sign in</button></p>
+      </form>
+      <form id="verifyForm" class="auth-form" hidden>
+        <label>School email<input name="email" type="email" required placeholder="you@mfisd.org"></label>
+        <label>Verification code<input name="code" inputmode="numeric" autocomplete="one-time-code" required minlength="8" maxlength="8" placeholder="8-digit code"></label>
+        <button class="primary-btn auth-submit" type="submit">Verify email</button>
+        <p class="auth-switch">Already verified? <button class="auth-link" type="button" data-auth-view="login">Sign in</button></p>
+      </form>
+      <form id="forgotForm" class="auth-form" hidden>
+        <label>School email<input name="email" type="email" required placeholder="you@mfisd.org"></label>
+        <button class="primary-btn auth-submit" type="submit">Send recovery code</button>
+        <p class="auth-switch"><button class="auth-link" type="button" data-auth-view="reset">I have a recovery code</button> · <button class="auth-link" type="button" data-auth-view="login">Back to sign in</button></p>
+      </form>
+      <form id="resetForm" class="auth-form" hidden>
+        <label>School email<input name="email" type="email" required placeholder="you@mfisd.org"></label>
+        <label>Recovery code<input name="code" inputmode="numeric" required minlength="8" maxlength="8" placeholder="8-digit code"></label>
+        <label>New password<input name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="128" placeholder="At least 10 characters"></label>
+        <button class="primary-btn auth-submit" type="submit">Reset password</button>
+        <p class="auth-switch"><button class="auth-link" type="button" data-auth-view="login">Back to sign in</button></p>
+      </form>
+      <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+      <p class="auth-footnote">Accounts are limited to verified @mfisd.org school email addresses.</p>
+    </div>
+  </section>
+  <iframe id="authBridge" title="Secure account connection" class="auth-bridge" aria-hidden="true"></iframe>
+
+  <div class="app-shell" hidden>
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#" data-page="home"><span class="brand-mark">C</span><span>Classroom<span class="brand-dot">.</span></span></a>
       <div class="side-label">WORKSPACE</div>
@@ -74,6 +121,7 @@
     </main>
   </div>
   <div class="toast" id="toast" role="status"></div>
+  <script src="auth.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
