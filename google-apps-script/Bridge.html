@@ -14,5 +14,7 @@
       })
       .api(msg.payload);
   });
+  // Tell the parent page that this bridge's message handler is ready.
+  window.parent.postMessage({kind:"classroom-auth-ready"},"*");
 })();
 </script></body></html>
